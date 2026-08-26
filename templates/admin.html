@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Slide Layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">⚙️</span>
+    <div class="brand-text">
+      <h1>Admin Panel</h1>
+      <span class="brand-sub">Slide &amp; Image Box Layout</span>
+    </div>
+  </div>
+  <a href="{{ url_for('index') }}" class="primary-btn" style="text-decoration:none;">← Back to Editor</a>
+  <a href="{{ url_for('admin_logout') }}" class="danger-btn" style="text-decoration:none; margin-left:8px;">Logout</a>
+</header>
+
+<main class="admin-wrap">
+
+  <section class="panel admin-preview-panel">
+    <h2>Live Preview</h2>
+    <p class="hint">Yahan jo dikh raha hai wahi PPTX mein banega — box ko chota/bara ya idhar/udhar karne ke liye neeche wali values change karein.</p>
+    <div class="admin-slide-frame">
+      <div class="admin-slide" id="adminSlide">
+        <div class="admin-box admin-header-box" id="prevHeader"><span>Header (Title / Subtitle)</span></div>
+        <div class="admin-box admin-image-box" id="prevBox1"><span>Image Box 1</span></div>
+        <div class="admin-box admin-image-box" id="prevBox2"><span>Image Box 2</span></div>
+        <div class="admin-box admin-date-box" id="prevDate"><span>Date</span></div>
+      </div>
+    </div>
+    <p class="hint">Single-image slides automatically use Box 1 + Box 2 combined (edge to edge, dono ke darmiyan wala gap khatam ho jata hai).</p>
+  </section>
+
+  <section class="panel admin-controls-panel">
+  <section class="panel admin-controls-panel">
+    <h2>🖼️ Image Settings</h2>
+    <p class="hint">Yeh setting default hai jo <b>har naye slide</b> par apply hoti hai (website par har image ke ⚙ gear icon se kisi ek photo ke liye alag bhi set ki ja sakti hai).</p>
+    <div class="admin-radio-row">
+      <label class="admin-radio"><input type="radio" name="imageFit" value="stretch" checked> Stretch to Fill — Default. Box hamesha 100% edge-to-edge bharti hai AUR photo ka koi hissa (jaise bottom GPS/location watermark) kabhi crop nahi hota — poori photo hamesha maujood rehti hai. Agar photo ka ratio box se bahut mismatch ho to thora sa stretch/squeeze ho sakta hai, lekin koi blur ya khali jagah kabhi nahi.</label>
+      <label class="admin-radio"><input type="radio" name="imageFit" value="cover"> Cover — Box edge-to-edge bharti hai, clean professional look, lekin agar photo ka ratio match na ho to edges (jaise bottom watermark) crop ho sakte hain.</label>
+      <label class="admin-radio"><input type="radio" name="imageFit" value="blur_fill"> Blur Fill — Poori photo hamesha nazar aati hai, kuch cut nahi hota, AUR box bhi poora edge-to-edge bhar jata hai — bacha hua gap usi photo ke ek halke blur/zoom copy se bhar diya jata hai.</label>
+      <label class="admin-radio"><input type="radio" name="imageFit" value="contain"> Contain — Poori photo hamesha nazar aati hai, kuch cut nahi hota; lekin agar ratio match na ho to box ke andar 2 sides par thora background pattern dikh sakta hai.</label>
+    </div>
+    <div class="admin-field-grid">
+      <label>Image Padding (%) <input type="number" id="imagePadding" step="0.5" min="0" max="15" value="0"></label>
+    </div>
+    <p class="hint">Sirf "Cover" mode mein kaam karta hai. Landscape ho ya portrait, photo hamesha box bhar deti hai (koi safed jagah nahi) — lekin ratio match na hone par edges thodi crop hoti hain, chahe kitna bhi padding ho (ye kisi bhi arbitrary-ratio photo ke saath physically zaroori hai). Padding barhane se photo box ke andar thodi chhoti ho kar border se hat jati hai (jaisay ek "mat"/frame gap), jis se crop kam mehsoos hota hai. Har photo ko khud bhi zoom/position se manually adjust karne ke liye website par us image ke ⚙ icon ka use karein.</p>
+
+    <h2>Header Bar</h2>
+    <div class="admin-field-grid">
+      <label>Height (%) <input type="number" id="headerY1" step="0.1" min="1" max="100"></label>
+    </div>
+
+    <h2>Image Box 1 (left)</h2>
+    <div class="admin-field-grid">
+      <label>Left X0 (%) <input type="number" id="box1X0" step="0.1" min="0" max="100"></label>
+      <label>Top Y0 (%) <input type="number" id="box1Y0" step="0.1" min="0" max="100"></label>
+      <label>Right X1 (%) <input type="number" id="box1X1" step="0.1" min="0" max="100"></label>
+      <label>Bottom Y1 (%) <input type="number" id="box1Y1" step="0.1" min="0" max="100"></label>
+    </div>
+
+    <h2>Image Box 2 (right)</h2>
+    <div class="admin-field-grid">
+      <label>Left X0 (%) <input type="number" id="box2X0" step="0.1" min="0" max="100"></label>
+      <label>Top Y0 (%) <input type="number" id="box2Y0" step="0.1" min="0" max="100"></label>
+      <label>Right X1 (%) <input type="number" id="box2X1" step="0.1" min="0" max="100"></label>
+      <label>Bottom Y1 (%) <input type="number" id="box2Y1" step="0.1" min="0" max="100"></label>
+    </div>
+
+    <h2>Date &amp; Border</h2>
+    <div class="admin-field-grid">
+      <label>Date Top Y0 (%) <input type="number" id="dateY0" step="0.1" min="0" max="100"></label>
+      <label>Date Bottom Y1 (%) <input type="number" id="dateY1" step="0.1" min="0" max="100"></label>
+      <label>Border Weight (pt) <input type="number" id="borderWeight" step="0.25" min="0.25" max="12"></label>
+    </div>
+
+    <p class="hint" id="adminMsg"></p>
+    <div class="admin-btn-row">
+      <button id="saveLayoutBtn" class="primary-btn wide-btn">💾 Save &amp; Apply to Website</button>
+      <button id="resetLayoutBtn" class="danger-btn">↺ Reset to Default</button>
+    </div>
+  </section>
+
+  <section class="panel admin-controls-panel">
+    <h2>📇 Website Footer</h2>
+    <p class="hint">Ye jankari poori website ke neeche footer mein sab ko dikhegi.</p>
+    <div class="admin-field-grid" style="grid-template-columns: 1fr;">
+      <label>Name <input type="text" id="footerName" placeholder="Jaise: ENGR: SAFDAR NAZIR"></label>
+      <label>Designation / Department <input type="text" id="footerTitle" placeholder="Jaise: District Management Office DWMC"></label>
+      <label>Address <textarea id="footerAddress" rows="2" placeholder="123, Your Street Address Here&#10;City Name Here, 00-000"></textarea></label>
+      <label>Phone <input type="text" id="footerPhone" placeholder="+92 3xx xxxxxxx"></label>
+      <label>Email <input type="text" id="footerEmail" placeholder="you@example.com"></label>
+      <label>Website <input type="text" id="footerWebsite" placeholder="www.yourwebsite.com"></label>
+      <label>Photo / Logo
+        <input type="file" id="footerImageInput" accept="image/*">
+      </label>
+    </div>
+    <div id="footerImgPreviewWrap" style="display:none; margin-top:8px;">
+      <img id="footerImgPreview" src="" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);">
+      <button id="removeFooterImgBtn" type="button" class="danger-btn" style="margin-left:10px;">Remove Photo</button>
+    </div>
+    <p class="hint" id="footerMsg"></p>
+    <div class="admin-btn-row">
+      <button id="saveFooterBtn" class="primary-btn wide-btn">💾 Save Footer</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

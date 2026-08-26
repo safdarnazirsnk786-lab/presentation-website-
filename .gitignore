@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/state.json
+static/uploads/*
+!static/uploads/.gitkeep
+tmp/*
+!tmp/.gitkeep
+assets/bg_prepared.png

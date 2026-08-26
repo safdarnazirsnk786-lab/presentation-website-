@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentation Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">📊</span>
+    <div class="brand-text">
+      <h1>Presentation Generator</h1>
+      <span class="brand-sub">Daily Report Slides Builder</span>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="editorTab">Editor</button>
+    <button class="tab-btn" data-tab="historyTab">History</button>
+  </nav>
+
+  <div class="counters">
+    <span id="slideCount">0 Slides</span>
+    <span id="imageCount">0 Images</span>
+  </div>
+  <button id="downloadBtn" class="primary-btn">⬇ Download PPTX</button>
+  <button id="downloadPdfBtn" class="primary-btn">⬇ Download PDF</button>
+</header>
+
+<main id="editorTab" class="tab-panel">
+  
+  <!-- MAIN 3-COLUMN CONTAINER -->
+  <div class="custom-3-columns">
+    
+    <!-- Box 1: Saved Titles -->
+    <div class="custom-card" id="categoryPanel">
+      <h2>Saved Titles</h2>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="categorySearch" placeholder="Search titles...">
+      </div>
+
+      <div class="add-box">
+        <div class="add-box-fields">
+          <input type="text" id="newCategoryTitle" placeholder="Line 1: Main title">
+          <input type="text" id="newCategorySubtitle" placeholder="Line 2: Subtitle">
+        </div>
+        <button id="addCategoryBtn" class="primary-btn add-btn">+ Add</button>
+      </div>
+
+      <ul id="categoryList"></ul>
+      <p class="hint" id="categoryLimitHint"></p>
+    </div>
+
+    <!-- Box 2: Upload Images -->
+    <div class="custom-card" id="uploadPanel">
+      <h2>Upload Images</h2>
+      <label>Category</label>
+      <select id="uploadCategory"></select>
+
+      <label>Subtitle (optional)</label>
+      <input type="text" id="uploadSubtitle" placeholder="Jaise: 1.1 Waste Disposal through Digital Weighing">
+
+      <label>Date</label>
+      <input type="date" id="uploadDate">
+
+      <label>Header Font Size: <span id="fontSizeVal">32</span>pt</label>
+      <div class="stepper-row">
+        <button type="button" id="fontSizeMinus" class="stepper-btn" aria-label="Decrease font size">&minus;</button>
+        <input type="range" id="fontSize" min="18" max="54" value="32">
+        <button type="button" id="fontSizePlus" class="stepper-btn" aria-label="Increase font size">+</button>
+      </div>
+
+      <label>Slide Layout</label>
+      <select id="perSlide">
+        <option value="2" selected>2 images per slide (default)</option>
+        <option value="1">1 image per slide (full-width)</option>
+      </select>
+
+      <label>Images (bulk select)</label>
+      <input type="file" id="uploadFiles" multiple accept="image/*">
+
+      <button id="uploadBtn" class="primary-btn wide-btn">Upload &amp; Generate Slides</button>
+    </div>
+
+    <!-- Box 3: Slide Design -->
+    <div class="custom-card" id="templatesPanel">
+      <div class="panel-head-row">
+        <h2 class="no-border">Slide Design</h2>
+        <button id="addTemplateBtn" class="primary-btn">+ Naya Design Upload</button>
+        <input type="file" id="templateFileInput" accept="image/*" style="display:none">
+      </div>
+      <p class="hint">Jo design select karenge wo apply ho jayega, aur kisi bhi design ko delete kar sakte hain.</p>
+      <div id="templatesGrid" class="templates-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Full Width Row: Slides Preview -->
+  <section class="panel wide" id="slidesPanel" style="margin-top: 25px;">
+    <div class="panel-head-row">
+      <h2 class="no-border">Slides Preview</h2>
+      <button id="removeAllBtn" class="danger-btn">🗑 Remove All Slides</button>
+    </div>
+    <div id="slidesGrid" class="slides-grid"></div>
+  </section>
+
+</main>
+
+<main id="historyTab" class="tab-panel" style="display:none">
+  <section class="panel wide">
+    <h2>Download History</h2>
+    <p class="hint">Pichli generate ki hui presentations yahan dikhengi — dobara download kar sakte hain.</p>
+    <div id="historyList" class="history-list"></div>
+  </section>
+</main>
+
+<footer id="siteFooter" class="site-footer" style="display:none">
+  <div class="site-footer-banner">
+    <div class="site-footer-photo-wrap">
+      <img id="footerImg" class="site-footer-img" alt="" style="display:none">
+      <span id="footerImgPlaceholder" class="site-footer-img-placeholder">Profile<br>Photo</span>
+    </div>
+  </div>
+
+  <div class="site-footer-mid">
+    <div id="footerName" class="site-footer-name"></div>
+    <div id="footerTitle" class="site-footer-role"></div>
+    <div class="site-footer-dots"><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="site-footer-divider"></div>
+
+  <div class="site-footer-contacts">
+    <div id="footerAddress" class="site-footer-address"></div>
+    <a id="footerPhone" class="site-footer-link" style="display:none"></a>
+    <a id="footerEmail" class="site-footer-link" style="display:none"></a>
+    <a id="footerWebsite" class="site-footer-link" style="display:none" target="_blank" rel="noopener"></a>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+<div class="login-wrap">
+  <form class="panel login-panel" method="POST">
+    <h2 class="no-border" style="text-align:center;">⚙️ Admin Login</h2>
+    <p class="hint" style="text-align:center; margin-top:0;">Slide/box layout settings sirf yahan se login kar ke change ki ja sakti hain.</p>
+    {% if error %}<p class="login-error">{{ error }}</p>{% endif %}
+    <label>Username</label>
+    <input type="text" name="username" autocomplete="username" required autofocus>
+    <label>Password</label>
+    <input type="password" name="password" autocomplete="current-password" required>
+    <button type="submit" class="primary-btn wide-btn">Login</button>
+  </form>
+</div>
+</body>
+</html>
